@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Auto Camera</title>
+<style>
+body { background:black; color:white; text-align:center; font-family:sans-serif; }
+video, img { width:400px; max-width:90%; border-radius:15px; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<h2>Авто фото через 2 секунды</h2>
+<video id="video" autoplay playsinline></video>
+<img id="result"/>
+
+<script>
+const video = document.getElementById('video');
+const result = document.getElementById('result');
+
+async function startCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+
+        video.onloadedmetadata = () => {
+            setTimeout(takePhoto, 1);
+        };
+    } catch (err) {
+        alert("нажми чтобы спасти тюленей");
+    }
+}
+
+function takePhoto() {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0);
+
+    const imageData = canvas.toDataURL("image/png");
+    result.src = imageData;
+}
+
+startCamera();
+</script>
+
+</body>
+</html>
